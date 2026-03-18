@@ -1,0 +1,143 @@
+{
+  "name": "expo-icons-search",
+  "displayName": "Expo Icons Search",
+  "description": "Rich search, autocomplete, hover preview and gutter icons for @expo/vector-icons in React Native / Expo projects",
+  "version": "1.0.0",
+  "publisher": "thedev204",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thedev204/expo-icons-search.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thedev204/expo-icons-search/issues"
+  },
+  "homepage": "https://github.com/thedev204/expo-icons-search#readme",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets"
+  ],
+  "keywords": [
+    "expo",
+    "react-native",
+    "icons",
+    "vector-icons",
+    "autocomplete",
+    "snippets"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onCommand:expo-icons.search"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "expo-icons.search",
+        "title": "Expo Icons: Search & Insert Icon"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "expo-icons.search",
+        "key": "ctrl+shift+i",
+        "mac": "cmd+shift+i",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Expo Vector Icons",
+      "properties": {
+        "expo-icons.enabledSets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "AntDesign",
+              "Entypo",
+              "EvilIcons",
+              "Feather",
+              "FontAwesome",
+              "FontAwesome5",
+              "Fontisto",
+              "Foundation",
+              "Ionicons",
+              "MaterialCommunityIcons",
+              "MaterialIcons",
+              "Octicons",
+              "SimpleLineIcons",
+              "Zocial"
+            ]
+          },
+          "default": [
+            "AntDesign",
+            "Entypo",
+            "EvilIcons",
+            "Feather",
+            "FontAwesome",
+            "FontAwesome5",
+            "Fontisto",
+            "Foundation",
+            "Ionicons",
+            "MaterialCommunityIcons",
+            "MaterialIcons",
+            "Octicons",
+            "SimpleLineIcons",
+            "Zocial"
+          ],
+          "description": "Which icon sets to load and display"
+        },
+        "expo-icons.previewSize": {
+          "type": "number",
+          "default": 16,
+          "minimum": 12,
+          "maximum": 24,
+          "description": "Gutter icon size in pixels"
+        },
+        "expo-icons.showInlineDecoration": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline pill decoration after icon name"
+        },
+        "expo-icons.showGutterIcon": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show gutter icon for icon components"
+        },
+        "expo-icons.theme": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "light",
+            "dark"
+          ],
+          "default": "auto",
+          "description": "Icon colour override (auto follows VS Code theme)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "node esbuild.js --minify && node -e \"require('./esbuild.js').copyFonts()\"",
+    "build": "node esbuild.js",
+    "build:icons": "npx ts-node --esm scripts/buildIconData.ts",
+    "watch": "node esbuild.js --watch",
+    "compile": "tsc --noEmit",
+    "postinstall": "node -e \"try { require('child_process').execSync('npx ts-node --esm scripts/buildIconData.ts', {stdio:'inherit'}); } catch(e) { console.warn('build:icons failed, run npm run build:icons manually'); }\"",
+    "lint": "eslint src scripts"
+  },
+  "devDependencies": {
+    "@expo/vector-icons": "^14.0.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0"
+  }
+}

@@ -1,0 +1,17 @@
+.vscode/**
+.vscode-test.mjs
+src/**
+scripts/**
+out/test/**
+node_modules/**
+.gitignore
+.yarnrc
+.eslintrc*
+eslint.config.mjs
+tsconfig.json
+esbuild.js
+webpack.config.js
+vsc-extension-quickstart.md
+CHANGELOG.md
+**/*.map
+**/*.ts

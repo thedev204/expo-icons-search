@@ -1,10 +1,10 @@
 <p align="center">
   <div align="center">
-    <a href="https://marketplace.visualstudio.com/items?itemName=your-publisher-id.expo-icons-search">
-      <img src="https://img.shields.io/visual-studio-marketplace/v/your-publisher-id.expo-icons-search?label=VS%20Code%20Marketplace&color=007ACC" alt="marketplace version" />
+    <a href="https://marketplace.visualstudio.com/items?itemName=thedev204.expo-icons-search">
+      <img src="https://img.shields.io/visual-studio-marketplace/v/thedev204.expo-icons-search?label=VS%20Code%20Marketplace&color=007ACC" alt="marketplace version" />
     </a>
-    <a href="https://marketplace.visualstudio.com/items?itemName=your-publisher-id.expo-icons-search">
-      <img src="https://img.shields.io/visual-studio-marketplace/d/your-publisher-id.expo-icons-search?colorB=007ec6" alt="marketplace downloads" />
+    <a href="https://marketplace.visualstudio.com/items?itemName=thedev204.expo-icons-search">
+      <img src="https://img.shields.io/visual-studio-marketplace/d/thedev204.expo-icons-search?colorB=007ec6" alt="marketplace downloads" />
     </a>
     <a href="./LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="license" />
@@ -14,8 +14,8 @@
     <a href="https://github.com/expo/vector-icons">
       <img src="https://img.shields.io/badge/%40expo%2Fvector--icons-compatible-000.svg?style=flat&logo=expo&labelColor=ffffff&logoColor=000" alt="expo/vector-icons" />
     </a>
-    <a href="https://github.com/thedev204/expo-vector-icons/issues">
-      <img src="https://img.shields.io/github/issues/thedev204/expo-vector-icons.svg" alt="github issues" />
+    <a href="https://github.com/thedev204/expo-icons-search/issues">
+      <img src="https://img.shields.io/github/issues/thedev204/expo-icons-search.svg" alt="github issues" />
     </a>
     <a href="https://semver.org/spec/v2.0.0.html">
       <img src="https://img.shields.io/badge/semver-2.0.0-e10079.svg" alt="semver" />
@@ -144,7 +144,7 @@ All settings live under `expo-icons.*` in your VS Code settings and work per-wor
 **From the Marketplace** *(recommended)*:
 Search for **"Expo Vector Icons"** in the VS Code Extensions panel, or install via:
 ```
-ext install your-publisher-id.expo-icons-search
+ext install thedev204.expo-icons-search
 ```
 
 **From source**:
@@ -177,7 +177,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for the full release history.
 
 Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before submitting a pull request.
 
-- Report bugs via the [Issue Tracker](https://github.com/thedev204/expo-vector-icons/issues)
+- Report bugs via the [Issue Tracker](https://github.com/thedev204/expo-icons-search/issues)
 - Review our [Code of Conduct](./CODE_OF_CONDUCT.md)
 - Review our [Security Policy](./SECURITY.md)
 

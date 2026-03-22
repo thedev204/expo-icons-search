@@ -7,11 +7,12 @@
 
 import * as vscode from 'vscode';
 import { loadIconData, clearIconDataCache } from './core/iconData';
-import { getExpoIconsConfig } from './core/iconSetFilter';
+import { getExpoIconsConfig, buildNamePropRegex } from './core/iconSetFilter';
 import { createCompletionProvider } from './providers/completionProvider';
 import { createHoverProvider } from './providers/hoverProvider';
 import { DecorationProvider } from './providers/decorationProvider';
 import { registerIconSearchCommand } from './commands/iconSearchCommand';
+import { showIconQuickPick } from './commands/showIconQuickPick';
 
 // Supported language IDs for provider registration
 const SUPPORTED_LANGUAGES = [
@@ -41,7 +42,7 @@ function registerProviders(context: vscode.ExtensionContext): vscode.Disposable[
     return newDisposables;
   }
 
-  const completionProvider = createCompletionProvider(iconMap, outputChannel);
+  const completionProvider = createCompletionProvider(iconMap);
   const hoverProvider = createHoverProvider(iconMap, outputChannel);
 
   for (const language of SUPPORTED_LANGUAGES) {
@@ -78,8 +79,40 @@ function registerProviders(context: vscode.ExtensionContext): vscode.Disposable[
     `[expo-icons] Enabled sets: ${config.enabledSets.join(', ')}`
   );
 
+  const searchCommand = registerIconSearchCommand(context, iconMap, outputChannel);
+  newDisposables.push(searchCommand);
+
+  // Register autocomplete quick pick command
+  const quickPickCommand = vscode.commands.registerCommand(
+    'expo-icons.showAutocomplete',
+    () => showIconQuickPick(iconMap, outputChannel)
+  );
+  newDisposables.push(quickPickCommand);
+
+  // Auto-trigger quick pick on type
   newDisposables.push(
-    registerIconSearchCommand(context, iconMap, outputChannel)
+    vscode.workspace.onDidChangeTextDocument((e) => {
+      const editor = vscode.window.activeTextEditor;
+      if (!editor || e.document !== editor.document) return;
+
+      if (e.contentChanges.length !== 1) return;
+      const change = e.contentChanges[0];
+      
+      // Check if user just typed a quote for the name prop
+      if (change.text === '"' || change.text === "'") {
+        const lineText = e.document.lineAt(change.range.start.line).text;
+        const textBeforeCursor = lineText.substring(0, change.range.start.character + 1);
+        if (textBeforeCursor.endsWith('name="') || textBeforeCursor.endsWith("name='")) {
+          // Verify we're inside a known Expo icon component tag just to be safe
+          const namePropRegex = buildNamePropRegex(config.enabledSets);
+          const textUpToCursor = e.document.getText(new vscode.Range(new vscode.Position(Math.max(0, change.range.start.line - 5), 0), change.range.start));
+          
+          if (namePropRegex.test(textUpToCursor)) {
+            vscode.commands.executeCommand('expo-icons.showAutocomplete');
+          }
+        }
+      }
+    })
   );
 
   return newDisposables;

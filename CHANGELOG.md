@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.0.0] — 2025-03-18
+## [1.1.0] — 2026-03-22
 
 ### Added
+- **Autocomplete QuickPick Panel** — Typing `name="` now automatically triggers a native suggestion panel directly above the editor. The panel features an inline SVG preview of the icon next to its name, allowing you to use your arrow keys to quickly visualize and select the best icon. Pressing `Enter` automatically inserts it!
+
+### Fixed
+- **Resolved the "?" Icon Previews** — Refactored the internal rendering engine to extract geometric `svg` paths directly from the TTF fonts during build-time. This entirely bypasses VS Code's Content Security Policy blocks and resolves the issue where icon previews were rendering as `?` in completion suggestions.
+
+---
+
+## [1.0.1] — 2026-03-18
 - **Autocomplete** — icon name completions inside `name="..."` props on all 14 supported icon components, each with an embedded SVG preview and Unicode codepoint detail.
 - **Hover previews** — hovering over an icon name shows a 48 × 48 glyph preview, icon metadata, a cross-set availability table, and a copy-ready JSX snippet.
 - **Gutter icons** — a 16 px rendered glyph in the editor gutter for every line containing an icon component.
@@ -20,4 +28,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Workspace configuration** — all features are configurable per-workspace via `expo-icons.*` settings.
 - Support for all 14 `@expo/vector-icons` families: AntDesign, Entypo, EvilIcons, Feather, FontAwesome, FontAwesome5, Fontisto, Foundation, Ionicons, MaterialCommunityIcons, MaterialIcons, Octicons, SimpleLineIcons, Zocial.
 
-[1.0.0]: https://github.com/thedev204/expo-icons-search/releases/tag/v1.0.0
+[1.1.0]: https://github.com/thedev204/expo-icons-search/releases/tag/v1.1.0
+[1.0.1]: https://github.com/thedev204/expo-icons-search/releases/tag/v1.0.1

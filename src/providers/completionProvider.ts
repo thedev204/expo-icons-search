@@ -29,28 +29,30 @@ function debounceProvide(fn: ProvideCallback, ms: number): ProvideCallback {
 }
 
 export function createCompletionProvider(
-  iconMap: IconMap,
-  outputChannel: vscode.OutputChannel
+  iconMap: IconMap
 ): vscode.CompletionItemProvider {
   // Build completion items for a given set + icon name pair
   function buildCompletionItem(
     iconName: string,
     setName: string,
     unicode: number,
+    pathData: string | undefined,
+    viewBox: string | undefined,
     color: string
   ): vscode.CompletionItem {
     const item = new vscode.CompletionItem(
-      `${iconName} · ${setName}`,
+      { label: iconName, description: setName },
       vscode.CompletionItemKind.Value
     );
 
     item.insertText = iconName;
-    item.filterText = iconName;
-    item.sortText = iconName;
+    item.filterText = `${iconName} ${setName}`;
+    // Prefix with null character to force sorting above default TS suggestions
+    item.sortText = `\0${iconName}`;
     item.detail = formatCodepoint(unicode);
 
     try {
-      const svgUri = renderIconSvg(setName, unicode, 32, color, outputChannel);
+      const svgUri = renderIconSvg(pathData, viewBox, 32, color);
       const md = new vscode.MarkdownString(
         `![${iconName}](${svgUri})\n\n**${iconName}** · \`${setName}\`\n\n${formatCodepoint(unicode)}`
       );
@@ -96,7 +98,7 @@ export function createCompletionProvider(
       for (const [iconName, entries] of Object.entries(iconMap)) {
         for (const entry of entries) {
           if (entry.set === setName) {
-            items.push(buildCompletionItem(iconName, setName, entry.unicode, color));
+            items.push(buildCompletionItem(iconName, setName, entry.unicode, entry.path, entry.viewBox, color));
           }
         }
       }

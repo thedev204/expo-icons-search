@@ -14,6 +14,10 @@ export interface IconEntry {
   set: string;
   /** Unicode codepoint as a number, e.g. 0xe000 */
   unicode: number;
+  /** SVG path geometric data */
+  path?: string;
+  /** SVG viewBox */
+  viewBox?: string;
 }
 
 /**

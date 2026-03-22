@@ -7,7 +7,7 @@
 
 import * as vscode from 'vscode';
 import { IconMap, IconEntry, formatCodepoint } from '../core/iconData';
-import { renderIconSvgToFile, getThemeColor } from '../core/svgRenderer';
+import { renderIconSvg, getThemeColor } from '../core/svgRenderer';
 import { getExpoIconsConfig, buildNamePropRegex } from '../core/iconSetFilter';
 
 /** Regex to locate an icon name inside a name="..." or name='...' prop on a line */
@@ -15,7 +15,7 @@ const ICON_NAME_IN_PROP = /name=["']([^"']+)["']/;
 
 export function createHoverProvider(
   iconMap: IconMap,
-  outputChannel: vscode.OutputChannel
+  _outputChannel: vscode.OutputChannel
 ): vscode.HoverProvider {
   return {
     provideHover(
@@ -72,8 +72,7 @@ export function createHoverProvider(
       void contextText; // used via contextMatch above
 
       const unicode = primaryEntry.unicode;
-      const svgFilePath = renderIconSvgToFile(setName, unicode, 48, color, outputChannel);
-      const svgFileUri = vscode.Uri.file(svgFilePath);
+      const svgDataUri = renderIconSvg(primaryEntry.path, primaryEntry.viewBox, 48, color);
 
       // Build cross-set table
       const otherSets = entries.filter((e) => e.set !== primaryEntry.set);
@@ -91,10 +90,8 @@ export function createHoverProvider(
       md.isTrusted = true;
       md.supportHtml = true;
       md.supportThemeIcons = true;
-      // Setting baseUri allows VS Code's hover webview to load local file resources
-      md.baseUri = svgFileUri;
 
-      md.appendMarkdown(`![${iconName}](${svgFileUri.toString()})\n\n`);
+      md.appendMarkdown(`![${iconName}](${svgDataUri})\n\n`);
       md.appendMarkdown(`### ${iconName}\n\n`);
       md.appendMarkdown(`| | |\n|---|---|\n`);
       md.appendMarkdown(`| **Set** | ${setName} |\n`);

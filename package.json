@@ -2,8 +2,9 @@
   "name": "expo-icons-search",
   "displayName": "Expo Icons Search",
   "description": "Rich search, autocomplete, hover preview and gutter icons for @expo/vector-icons in React Native / Expo projects",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "thedev204",
+  "icon": "assets/logo.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/thedev204/expo-icons-search.git"
@@ -124,7 +125,7 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "node esbuild.js --minify && node -e \"require('./esbuild.js').copyFonts()\"",
+    "vscode:prepublish": "node esbuild.js --minify",
     "build": "node esbuild.js",
     "build:icons": "npx ts-node --esm scripts/buildIconData.ts",
     "watch": "node esbuild.js --watch",

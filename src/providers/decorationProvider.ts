@@ -17,6 +17,8 @@ const iconDecorationCache = new Map<string, vscode.TextEditorDecorationType>();
 function getIconDecorationType(
   set: string,
   unicode: number,
+  pathData: string | undefined,
+  viewBox: string | undefined,
   size: number,
   color: string,
   mode: 'gutter' | 'inline'
@@ -27,7 +29,7 @@ function getIconDecorationType(
     return existing;
   }
 
-  const svgUri = renderIconSvg(set, unicode, mode === 'gutter' ? size : 14, color);
+  const svgUri = renderIconSvg(pathData, viewBox, mode === 'gutter' ? size : 14, color);
 
   let decorationType: vscode.TextEditorDecorationType;
 
@@ -187,7 +189,7 @@ export class DecorationProvider implements vscode.Disposable {
       const matchEnd = doc.positionAt(match.index + match[0].length);
 
       if (config.showGutterIcon) {
-        const gutterType = getIconDecorationType(setName, unicode, size, color, 'gutter');
+        const gutterType = getIconDecorationType(setName, unicode, entry.path, entry.viewBox, size, color, 'gutter');
         if (!gutterMap.has(gutterType)) {
           gutterMap.set(gutterType, []);
         }
@@ -195,7 +197,7 @@ export class DecorationProvider implements vscode.Disposable {
       }
 
       if (config.showInlineDecoration) {
-        const inlineType = getIconDecorationType(setName, unicode, 14, color, 'inline');
+        const inlineType = getIconDecorationType(setName, unicode, entry.path, entry.viewBox, 14, color, 'inline');
         if (!inlineMap.has(inlineType)) {
           inlineMap.set(inlineType, []);
         }

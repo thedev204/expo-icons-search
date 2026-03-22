@@ -41,18 +41,21 @@
 
 ## Features
 
-### 1. Autocomplete with Inline Preview
+### 1. Autocomplete QuickPick Panel
 
-Triggered when typing inside a `name="..."` prop on any supported icon component. Each suggestion shows:
-- The icon rendered as an embedded SVG in the documentation panel
-- Unicode codepoint in `U+XXXX` format
+Triggered automatically when typing the opening quote (`"`) inside a `name="..."` prop on any supported icon component. This opens a native VS Code suggestion window that shows:
+- The icon rendered as an inline preview next to its name
+- Arrow key navigation to quickly scroll through options
+- Press `Enter` to insert the selected icon name instantly
 
 ```tsx
-// Start typing inside name="..." to get completions:
-<MaterialIcons name="ho|" />  // → shows "home", "hotel", "hourglass-full", …
+// Type the opening quote to trigger the panel automatically:
+<MaterialIcons name="|" />  // → panel drops down showing all MaterialIcons
 ```
 
-![Autocomplete demo](./assets/typing_demo.png)
+![Autocomplete demo](./assets/preview_panel_demo.png)
+
+*(Note: Standard IntelliSense completions are also available, and this extension merges seamlessly into them for those who prefer `Ctrl+Space`)*
 
 ### 2. Hover Preview
 
@@ -71,6 +74,8 @@ Every line containing an icon component gets:
 - An **inline pill** — the glyph rendered at 14 px directly after `name="..."`
 
 Both automatically adapt to your VS Code colour theme.
+
+![Autocomplete demo](./assets/typing_demo.png)
 
 ### 4. Command Palette Search (`Ctrl+Shift+I` / `Cmd+Shift+I`)
 
@@ -163,7 +168,6 @@ Then press **F5** in VS Code to launch the Extension Development Host.
 | Problem | Fix |
 |---|---|
 | `icons-data.json not found` | Run `npm run build:icons` |
-| Gutter icons show `?` | Run `npm run build` to copy font files to `out/assets/fonts/` |
 | Completions not appearing | Ensure file type is `js/ts/jsx/tsx` and cursor is inside `name="..."` |
 | Hover shows code snippet only | Restart VS Code after first install |
 

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.2] — 2026-03-22
+
+### Fixed
+- **FontAwesome5 Autocomplete Bug** — Fixed an issue where FontAwesome5 icons were rendering as `?` in the Autocomplete/QuickPick panels. This was resolved by minifying the raw SVG paths extracted from the font library, which were previously so heavily padded with zeroes that they exceeded the VS Code UI internal limits for `data:` URIs!
+
+---
+
+## [1.1.1] — 2026-03-22
+
+### Fixed
+- **Global Search UI** — Upgraded the global search command (`Ctrl+Shift+I`) to display actual inline SVG icon previews in the dropdown instead of a generic color palette symbol. It now natively matches the Autocomplete UI!
+
+---
+
 ## [1.1.0] — 2026-03-22
 
 ### Added
@@ -28,5 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Workspace configuration** — all features are configurable per-workspace via `expo-icons.*` settings.
 - Support for all 14 `@expo/vector-icons` families: AntDesign, Entypo, EvilIcons, Feather, FontAwesome, FontAwesome5, Fontisto, Foundation, Ionicons, MaterialCommunityIcons, MaterialIcons, Octicons, SimpleLineIcons, Zocial.
 
+[1.1.2]: https://github.com/thedev204/expo-icons-search/releases/tag/v1.1.2
+[1.1.1]: https://github.com/thedev204/expo-icons-search/releases/tag/v1.1.1
 [1.1.0]: https://github.com/thedev204/expo-icons-search/releases/tag/v1.1.0
 [1.0.1]: https://github.com/thedev204/expo-icons-search/releases/tag/v1.0.1

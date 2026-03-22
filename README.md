@@ -34,7 +34,7 @@
 ---
 
 <p align="center">
-  <video src="./assets/demo_video.mp4" autoplay loop muted playsinline width="100%"></video>
+  <img src="./assets/preview_demo.png" alt="preview demo" />
 </p>
 
 ---

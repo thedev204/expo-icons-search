@@ -47,9 +47,12 @@ export function renderIconSvg(
   // Flip the TTF (Y-up) coordinate system to the SVG (Y-down) coordinate system
   const ty = (2 * minY) + height;
 
+  // Cleanup whitespace and newlines that can break URI parsers due to length
+  const cleanPathData = (pathData || '').replace(/\s+/g, ' ').trim();
+
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${vBox}">
   <g transform="translate(0, ${ty}) scale(1, -1)">
-    <path d="${pathData}" fill="${color}" />
+    <path d="${cleanPathData}" fill="${color}" />
   </g>
 </svg>`;
 

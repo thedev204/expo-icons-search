@@ -10,6 +10,7 @@
 import * as vscode from 'vscode';
 import { IconMap, formatCodepoint } from '../core/iconData';
 import { getExpoIconsConfig } from '../core/iconSetFilter';
+import { renderIconSvg, getThemeColor } from '../core/svgRenderer';
 
 const EXPO_VECTOR_ICONS_PKG = '@expo/vector-icons';
 
@@ -102,6 +103,9 @@ export function registerIconSearchCommand(
     const { enabledSets } = config;
     const enabledSetNames = new Set(enabledSets);
 
+    const themeKind = vscode.window.activeColorTheme.kind;
+    const color = getThemeColor(config.theme, themeKind);
+
     // Build quick pick items from all enabled sets
     const items: IconQuickPickItem[] = [];
     for (const [iconName, entries] of Object.entries(iconMap)) {
@@ -109,14 +113,21 @@ export function registerIconSearchCommand(
         if (!enabledSetNames.has(entry.set)) {
           continue;
         }
-        items.push({
-          label: `$(symbol-color) ${iconName}`,
-          description: entry.set,
-          detail: formatCodepoint(entry.unicode),
-          setName: entry.set,
-          iconName,
-          unicode: entry.unicode,
-        });
+
+        try {
+          const svgUri = renderIconSvg(entry.path, entry.viewBox, 16, color);
+          items.push({
+            label: iconName,
+            description: entry.set,
+            detail: formatCodepoint(entry.unicode),
+            iconPath: vscode.Uri.parse(svgUri),
+            setName: entry.set,
+            iconName,
+            unicode: entry.unicode,
+          });
+        } catch (err) {
+          // Skip on error
+        }
       }
     }
 
